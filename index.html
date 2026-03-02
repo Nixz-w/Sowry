@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Do you forgive me?</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #6a1b9a; /* Deep Purple */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+        }
+        .container {
+            text-align: center;
+            background: white;
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+            max-width: 400px;
+            width: 90%;
+            z-index: 1;
+        }
+        h1 {
+            color: #4a148c;
+            font-size: 2rem;
+            margin-bottom: 2rem;
+        }
+        .buttons-wrapper {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            min-height: 50px;
+        }
+        .btn {
+            padding: 12px 25px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        #yesBtn {
+            background-color: #2ecc71;
+            color: white;
+        }
+        #noBtn {
+            background-color: #e74c3c;
+            color: white;
+            position: relative; /* Starts next to Yes */
+            z-index: 999; /* Keeps it on top */
+            transition: none; /* Instant jump */
+        }
+        #message {
+            display: none;
+            margin-top: 25px;
+            font-size: 1.2rem;
+            color: #6a1b9a;
+        
+            font-weight: bold;
+            
+            <img src="https://tenor.com/rfQFzIuUTOG.gif" alt="Cute original" style="width: 150px; border-radius: 10px; margin-bottom: 20px;">
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1 id="headerText">Mayar sorry I overreacted and misunderstood you, you matter a lot to me and I never wanted to hurt you, ilysm :3<br>
+            Please forgive me :c</h1>
+        
+        <div class="buttons-wrapper">
+            <button id="yesBtn" class="btn" onclick="showLove()">Yes!</button>
+            <button id="noBtn" class="btn" onmouseover="moveButton()" onclick="moveButton()" ontouchstart="moveButton()">No</button>
+        </div>
+
+        <div id="message">
+            Yay! Best decision ever. ❤️ <br>
+            I promise to make it up to you!
+        </div>
+    </div>
+
+    <script>
+        function showLove() {
+            // Hide the buttons and show the success message
+            document.getElementById('yesBtn').style.display = 'none';
+            document.getElementById('noBtn').style.display = 'none';
+            document.getElementById('message').style.display = 'block';
+            document.getElementById('headerText').innerText = "You're the best!";
+        }
+
+        function moveButton() {
+            const btn = document.getElementById('noBtn');
+            
+            // Switch to absolute positioning so it can fly around the whole screen
+            btn.style.position = 'absolute';
+            
+            // Calculate new random position
+            const newX = Math.floor(Math.random() * (window.innerWidth - btn.offsetWidth));
+            const newY = Math.floor(Math.random() * (window.innerHeight - btn.offsetHeight));
+            
+            btn.style.left = newX + 'px';
+            btn.style.top = newY + 'px';
+        }
+    </script>
+</body>
+</html>
